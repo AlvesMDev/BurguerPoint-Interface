@@ -1,3 +1,4 @@
 <Solution>
-  <Project Path="BurguerPointLanchonete/BurguerPointLanchonete.csproj" />
+  <Project Path="BurguerPointLanchonete/BackBurguerPoint.csproj" />
+  <Project Path="frmBurguerPoint/frmBurguerPoint.csproj" />
 </Solution>

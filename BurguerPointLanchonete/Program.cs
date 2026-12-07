@@ -1,16 +1,29 @@
+using System;
+using System.Windows.Forms;
+
 namespace BurguerPointLanchonete
 {
     internal static class Program
     {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
-        [STAThread]
+      
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
+
+            try
+            {
+                using var conexao =
+                    BackBurguerPoint.Repository.Banco.CriarConexao();
+
+                conexao.Open();
+
+                MessageBox.Show("Conexão com o banco realizada!");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Erro ao conectar: " + ex.Message);
+            }
+
             Application.Run(new Form1());
         }
     }
