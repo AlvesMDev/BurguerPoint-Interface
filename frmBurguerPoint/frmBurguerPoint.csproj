@@ -9,6 +9,47 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Imagens\Batata Frita.png" />
+    <None Remove="Imagens\Coca Cola em copo.png" />
+    <None Remove="Imagens\Combo Fidelix.png" />
+    <None Remove="Imagens\Garrafa de coca Cola.png" />
+    <None Remove="Imagens\Sorvete de baunilha.png" />
+    <None Remove="Imagens\Sorvete de Chocolate.png" />
+    <None Remove="Imagens\X-Bacon com Batata Frita.png" />
+    <None Remove="Imagens\X-Salada.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Imagens\Sorvete de Chocolate.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Imagens\Batata Frita.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Imagens\Coca Cola em copo.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Imagens\Combo Fidelix.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Imagens\Garrafa de coca Cola.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Imagens\Sorvete de baunilha.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Imagens\X-Bacon com Batata Frita.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Imagens\X-Salada.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\BurguerPointLanchonete\BackBurguerPoint.csproj" />
   </ItemGroup>
 

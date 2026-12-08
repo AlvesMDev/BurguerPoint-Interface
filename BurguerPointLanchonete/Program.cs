@@ -5,7 +5,12 @@ namespace BurguerPointLanchonete
 {
     internal static class Program
     {
-      
+        [STAThread]
+        /*
+         STA é um modelo de comunicação da tecnologia COM do Windows.
+        Ele organiza como determinados componentes recebem chamadas.
+        O atributo [STAThread] configura a thread principal da aplicação para usar esse modelo.
+         */
         static void Main()
         {
             ApplicationConfiguration.Initialize();

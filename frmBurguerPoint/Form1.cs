@@ -1,3 +1,5 @@
+using BackBurguerPoint.Model;
+
 namespace frmBurguerPoint
 {
     public partial class Form1 : Form
@@ -5,6 +7,13 @@ namespace frmBurguerPoint
         public Form1()
         {
             InitializeComponent();
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            
+          
+        
         }
     }
 }
