@@ -7,7 +7,7 @@ using BackBurguerPoint.Model;
 namespace BackBurguerPoint.Repository
 {
 
-    internal class ProdutoRepository
+    public class ProdutoRepository
     {
         //Criei uma lista dos produtos para poder retornar os produtos do banco de dados
         public List<Produto> ListarProdutos()

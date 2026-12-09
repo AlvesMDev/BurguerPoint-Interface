@@ -6,6 +6,7 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using System.IO;
 
 namespace frmBurguerPoint
 {
@@ -25,7 +26,11 @@ namespace frmBurguerPoint
             lblDescricao.Text = produto.Descricao;
             lblPreco.Text = produto.Preco.ToString("C");
 
-            picProduto.Image = Image.FromFile(produto.Imagem);
+            string pastaImagens = @"C:\Users\walla\OneDrive\Documentos\foto do cardapio";
+
+            string caminhoImagem = Path.Combine(pastaImagens, produto.Imagem);
+
+            picProduto.Image = Image.FromFile(caminhoImagem);
         }
         private void lblNome_Click(object sender, EventArgs e)
         {
