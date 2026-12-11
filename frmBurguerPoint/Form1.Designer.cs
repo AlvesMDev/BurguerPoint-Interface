@@ -120,7 +120,7 @@
             panel2.Controls.Add(lblTextSubTotal);
             panel2.Location = new Point(557, 338);
             panel2.Name = "panel2";
-            panel2.Size = new Size(231, 100);
+            panel2.Size = new Size(231, 108);
             panel2.TabIndex = 4;
             // 
             // btnAdicionarPedido
@@ -131,7 +131,7 @@
             btnAdicionarPedido.ForeColor = Color.White;
             btnAdicionarPedido.Location = new Point(12, 74);
             btnAdicionarPedido.Name = "btnAdicionarPedido";
-            btnAdicionarPedido.Size = new Size(211, 23);
+            btnAdicionarPedido.Size = new Size(211, 31);
             btnAdicionarPedido.TabIndex = 4;
             btnAdicionarPedido.Text = "Finalizar Pedido";
             btnAdicionarPedido.UseVisualStyleBackColor = false;
@@ -152,7 +152,7 @@
             lblTotal.AutoSize = true;
             lblTotal.Font = new Font("Segoe UI", 12.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTotal.ForeColor = Color.Red;
-            lblTotal.Location = new Point(164, 47);
+            lblTotal.Location = new Point(151, 47);
             lblTotal.Name = "lblTotal";
             lblTotal.Size = new Size(20, 23);
             lblTotal.TabIndex = 2;
@@ -163,7 +163,7 @@
             lblSubTotal.AutoSize = true;
             lblSubTotal.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblSubTotal.ForeColor = Color.White;
-            lblSubTotal.Location = new Point(164, 15);
+            lblSubTotal.Location = new Point(152, 15);
             lblSubTotal.Name = "lblSubTotal";
             lblSubTotal.Size = new Size(19, 21);
             lblSubTotal.TabIndex = 1;
@@ -204,7 +204,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(25, 38, 58);
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(800, 458);
             Controls.Add(flpCategorias);
             Controls.Add(flpCarrinho);
             Controls.Add(panel2);

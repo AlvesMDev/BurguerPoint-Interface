@@ -6,6 +6,7 @@ namespace BackBurguerPoint.Repository
 {
     public class ProdutoRepository
     {
+        // Listar todos os produtos
         public List<Produto> ListarProdutos()
         {
             List<Produto> produtos = new List<Produto>();
@@ -45,6 +46,7 @@ namespace BackBurguerPoint.Repository
             return produtos;
         }
 
+        // Listar produtos por categoria
         public List<Produto> ListarPorCategoria(int idCategoria)
         {
             List<Produto> produtos = new List<Produto>();

@@ -1,7 +1,9 @@
+
 using BackBurguerPoint.Model;
 using BackBurguerPoint.Repository;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace frmBurguerPoint
@@ -15,43 +17,48 @@ namespace frmBurguerPoint
         private ProdutoRepository produtoRepository =
             new ProdutoRepository();
 
+        private VendaRepository vendaRepository =
+            new VendaRepository();
+
         public Form1()
         {
             InitializeComponent();
+
+            btnAdicionarPedido.Click += btnAdicionarPedido_Click;
         }
 
         // Evento disparado quando o formulário é carregado
         private void Form1_Load(object sender, EventArgs e)
         {
-            // Carregar as categorias e produtos ao iniciar o formulário
             CarregarCategorias();
             CarregarProdutos(0);
         }
 
-        // Método para carregar as categorias do banco de dados e criar botões para cada categoria
+        // Carregar as categorias do banco de dados
         private void CarregarCategorias()
         {
             CategoriaRepository repository = new CategoriaRepository();
-            // Carregar as categorias do banco de dados
+
             List<Categoria> categorias = repository.ListarCategorias();
 
             flpCategorias.Controls.Clear();
 
-            // Criar um botão para a categoria "Todos" que exibirá todos os produtos    
+            // Botão para exibir todos os produtos
             Button btnTodos = new Button();
+
             btnTodos.Text = "Todos";
             btnTodos.Tag = 0;
 
-            // Configurar o estilo do botão "Todos"
             btnTodos.BackColor = Color.Red;
             btnTodos.ForeColor = Color.White;
             btnTodos.FlatStyle = FlatStyle.Flat;
             btnTodos.FlatAppearance.BorderSize = 0;
 
             btnTodos.Click += Categoria_Click;
+
             flpCategorias.Controls.Add(btnTodos);
 
-            // Criar botões para cada categoria retornada do banco de dados
+            // Criar um botão para cada categoria
             foreach (Categoria categoria in categorias)
             {
                 Button botao = new Button();
@@ -59,7 +66,6 @@ namespace frmBurguerPoint
                 botao.Text = categoria.Nome;
                 botao.Tag = categoria.IdCategoria;
 
-                // Configurar o estilo do botão da categoria
                 botao.BackColor = Color.Red;
                 botao.ForeColor = Color.White;
                 botao.FlatStyle = FlatStyle.Flat;
@@ -71,7 +77,7 @@ namespace frmBurguerPoint
             }
         }
 
-        // Evento disparado quando um botão de categoria é clicado
+        // Evento disparado quando uma categoria é selecionada
         private void Categoria_Click(object sender, EventArgs e)
         {
             Button botao = (Button)sender;
@@ -81,15 +87,13 @@ namespace frmBurguerPoint
             CarregarProdutos(idCategoria);
         }
 
-        // Método para carregar os produtos do banco de dados com base na categoria selecionada
+        // Carregar produtos de acordo com a categoria
         private void CarregarProdutos(int idCategoria)
         {
             flpProdutos.Controls.Clear();
 
             List<Produto> produtos;
 
-            // Se a categoria selecionada for "Todos", listar todos os produtos, caso contrário,
-            // listar apenas os produtos da categoria selecionada
             if (idCategoria == 0)
             {
                 produtos = produtoRepository.ListarProdutos();
@@ -110,9 +114,10 @@ namespace frmBurguerPoint
             }
         }
 
+        // Adicionar produto ao carrinho
         private void AdicionarAoCarrinho(Produto produto, int quantidade)
         {
-            // Verifica se o produto já está no carrinho
+            // Verificar se o produto já está no carrinho
             foreach (ucItemCarrinho item in itensCarrinho)
             {
                 if (item.ProdutoAtual.IdProduto == produto.IdProduto)
@@ -123,11 +128,12 @@ namespace frmBurguerPoint
                 }
             }
 
-            //  Se o produto não estiver no carrinho, cria um novo item e adiciona ao carrinho
+            // Criar um novo item no carrinho
             ucItemCarrinho novoItem = new ucItemCarrinho();
 
             novoItem.CarregarItem(produto, quantidade);
             novoItem.DefinirFormulario(this);
+            // Adicionar o novo item à lista e ao FlowLayoutPanel
 
             itensCarrinho.Add(novoItem);
             flpCarrinho.Controls.Add(novoItem);
@@ -135,11 +141,12 @@ namespace frmBurguerPoint
             AtualizarTotal();
         }
 
-        // Método para atualizar o total do pedido
+        // Atualizar subtotal e total
         public void AtualizarTotal()
         {
             decimal total = 0;
 
+            // Calcular o total do carrinho
             foreach (ucItemCarrinho item in itensCarrinho)
             {
                 total += item.ProdutoAtual.Preco * item.Quantidade;
@@ -147,16 +154,72 @@ namespace frmBurguerPoint
 
             lblSubTotal.Text = total.ToString("C");
             lblTotal.Text = total.ToString("C");
+            //"C" é um formato de string que representa o valor como moeda, incluindo o símbolo da moeda e duas casas decimais.
         }
 
-        // Método para remover um item do carrinho
+        // Remover item do carrinho
         public void RemoverItem(ucItemCarrinho item)
         {
             itensCarrinho.Remove(item);
-            flpCarrinho.Controls.Remove(item);
-            item.Dispose();
 
+            flpCarrinho.Controls.Remove(item);
+
+            item.Dispose();
+            // Dispose é um método que libera os recursos não gerenciados usados por um objeto.
+            // Em C#, quando você cria objetos que utilizam recursos do sistema, como arquivos,
+            // conexões de banco de dados ou controles de interface do usuário, esses recursos precisam
+            // ser liberados quando não são mais necessários.
+            // O método Dispose é chamado para liberar esses recursos explicitamente,
+            // evitando vazamentos de memória e outros problemas relacionados ao gerenciamento de recursos.
             AtualizarTotal();
+        }
+
+        // Finalizar e registrar a venda
+        private void btnAdicionarPedido_Click(object sender, EventArgs e)
+        {
+            if (itensCarrinho.Count == 0)
+            {
+                MessageBox.Show("O carrinho está vazio!");
+                return;
+            }
+
+            decimal total = 0;
+
+            List<Produto> produtos = new List<Produto>();
+            List<int> quantidades = new List<int>();
+
+            // Pegar os produtos e quantidades do carrinho
+            foreach (ucItemCarrinho item in itensCarrinho)
+            {
+                produtos.Add(item.ProdutoAtual);
+                quantidades.Add(item.Quantidade);
+
+                total += item.ProdutoAtual.Preco * item.Quantidade;
+            }
+
+            try
+            {
+                // Salvar a venda no banco de dados
+                vendaRepository.RegistrarVenda(total, produtos, quantidades);
+
+                // Limpar os itens do carrinho
+                foreach (ucItemCarrinho item in itensCarrinho)
+                {
+                    item.Dispose();
+                }
+
+                itensCarrinho.Clear();
+                flpCarrinho.Controls.Clear();
+
+                AtualizarTotal();
+
+                MessageBox.Show("Venda realizada com sucesso!");
+            }
+            
+            catch (Exception ex)
+            {
+                MessageBox.Show("Erro ao realizar venda: " + ex.Message);
+            }
         }
 
         private void flpProdutos_Paint(object sender, PaintEventArgs e)
