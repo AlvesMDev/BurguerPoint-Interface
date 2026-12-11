@@ -51,16 +51,18 @@
             // lblNome
             // 
             lblNome.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblNome.ForeColor = Color.White;
             lblNome.Location = new Point(8, 112);
             lblNome.Name = "lblNome";
             lblNome.Size = new Size(144, 22);
             lblNome.TabIndex = 1;
             lblNome.Text = "Nome Produto";
-            lblNome.Click += lblNome_Click;
+           
             // 
             // lblDescricao
             // 
             lblDescricao.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblDescricao.ForeColor = Color.White;
             lblDescricao.Location = new Point(8, 135);
             lblDescricao.Name = "lblDescricao";
             lblDescricao.Size = new Size(144, 35);
@@ -70,6 +72,7 @@
             // lblPreco
             // 
             lblPreco.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblPreco.ForeColor = Color.White;
             lblPreco.Location = new Point(8, 174);
             lblPreco.Name = "lblPreco";
             lblPreco.Size = new Size(144, 25);
@@ -79,7 +82,7 @@
             // nudQuantidade
             // 
             nudQuantidade.Location = new Point(8, 202);
-            nudQuantidade.Maximum = new decimal(new int[] { 99, 0, 0, 0 });
+            nudQuantidade.Maximum = new decimal(new int[] { 20, 0, 0, 0 });
             nudQuantidade.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             nudQuantidade.Name = "nudQuantidade";
             nudQuantidade.Size = new Size(55, 23);
@@ -88,9 +91,10 @@
             // 
             // btnAdicionar
             // 
-            btnAdicionar.BackColor = Color.Gold;
+            btnAdicionar.BackColor = Color.FromArgb(200, 16, 30);
             btnAdicionar.FlatStyle = FlatStyle.Flat;
             btnAdicionar.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnAdicionar.ForeColor = Color.White;
             btnAdicionar.Location = new Point(70, 202);
             btnAdicionar.Name = "btnAdicionar";
             btnAdicionar.Size = new Size(82, 25);
@@ -102,6 +106,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(25, 40, 63);
             BorderStyle = BorderStyle.FixedSingle;
             Controls.Add(btnAdicionar);
             Controls.Add(nudQuantidade);
@@ -111,7 +116,8 @@
             Controls.Add(picProduto);
             Name = "ucTotemProduto";
             Size = new Size(158, 228);
-            Load += ucTotemProduto_Load;
+      
+
             ((System.ComponentModel.ISupportInitialize)picProduto).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudQuantidade).EndInit();
             ResumeLayout(false);
