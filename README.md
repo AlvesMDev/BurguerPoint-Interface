@@ -9,14 +9,11 @@ O **BurguerPoint** tem como objetivo facilitar o processo de pedidos, permitindo
 
 ## 📸 Demonstração do sistema
 
-## Demonstração do sistema
-
 ### Tela inicial
 ![Tela de início](imagens/Tela%20de%20Inicio.png)
 
 ### Sistema funcionando
-![Sistema funcionando](imagens/Site%20Funcionando.png)
----
+![Sistema funcionando](imagens/Site%20Funcionado.png)
 
 ## 🚀 Funcionalidades
 
